@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Mercado Interestelar</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:40px;
+            background:#111;
+            color:white;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:100%;
+            background:white;
+            color:black;
+        }
+
+        th,td{
+            padding:10px;
+            border:1px solid #ccc;
+            text-align:center;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        form{
+            margin-top:30px;
+            padding:20px;
+            background:#222;
+        }
+
+        select,button{
+            padding:10px;
+            margin:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Mercado Interestelar - Kepler 186f</h1>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nome</th>
+<th>Setor</th>
+<th>Preço</th>
+<th>Estoque</th>
+</tr>
+
+{% for a in ativos %}
+
+<tr>
+
+<td>{{a[0]}}</td>
+<td>{{a[1]}}</td>
+<td>{{a[2]}}</td>
+<td>{{a[3]}}</td>
+<td>{{a[4]}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<form action="/processar" method="POST">
+
+<h2>Aplicar Evento de Flutuação</h2>
+
+<label>Evento:</label>
+
+<select name="evento">
+
+<option value="RADIACAO">Radiação Gama</option>
+<option value="DESCOBERTA_MINA">Descoberta de Mina</option>
+<option value="CRISE_ENERGIA">Crise de Energia</option>
+<option value="EXPLOSAO_DADOS">Explosão de Dados</option>
+<option value="SABOTAGEM">Sabotagem Comercial</option>
+
+</select>
+
+
+<label>Setor:</label>
+
+<select name="setor">
+
+<option value="MINERAL">MINERAL</option>
+<option value="COMBUSTIVEL">COMBUSTIVEL</option>
+<option value="DADOS">DADOS</option>
+
+</select>
+
+
+<button type="submit">Processar Evento</button>
+
+</form>
+
+</body>
+</html>
